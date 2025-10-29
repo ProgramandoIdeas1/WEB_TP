@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Programando Ideas | Tarjetas Personales Gamer-Pro</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Preload crítico (Ayuda a que las primeras imágenes aparezcan más rápido) -->
+    <!--
+  <link rel="preload" as="image" href="https://via.placeholder.com/600x440/14122f/b967ff?text=MINIMALISTA+GAMER">
+    -->
+  <link rel="preload" as="image" href="imgs/carousel/hprimera.jpg">
+  <link rel="preload" as="image" href="imgs/carousel/losdantes.jpg">
+  <link rel="preload" as="image" href="imgs/carousel/enfasis.jpg">
+  
+  <link href="css/styles.css" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Pantalla de carga (El tiempo de espera será ahora casi instantáneo) -->
+  <div id="loader">
+    <div class="loader-logo">🎮 PI</div>
+    <div class="loader-bar">
+      <div class="loader-progress"></div>
+    </div>
+    <p class="mt-3" style="color: var(--text-light); margin-top: 20px;">Cargando experiencia épica...</p>
+  </div>
+
+  <!-- Audio de Hover (Recurso externo ligero) -->
+  <audio id="hoverSound" preload="auto" src="raw/beep2.mp3"></audio>
+
+  <!-- Audio de Fondo (Nuevo - Autoplay y Loop) -->
+  <audio id="backgroundMusic" autoplay loop src="raw/voz.mp3"></audio>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">PROGRAMANDO IDEAS - TARJETAS PERSONALES</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#portafolio">Portafolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#destacadas">Destacadas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Contacto</a></li>
+          <li class="nav-item">
+            <button class="mode-toggle" id="modeToggle" aria-label="Cambiar a modo claro">
+              <span aria-hidden="true">☀️/🌙</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>TARJETAS PERSONALES A DOMICILIO POR Bs 300</h1>
+    <p id="p_descripcion">Ofrecemos tarjetas personales profesionales con diseño personalizado y entrega a domicilio por solo Bs 350 y sin diseño Bs. 300.
+    Ideal para Emprendedores, Orquestas, Agrupaciones Musicales, Empresas o profesionales que desean causar una excelente primera impresión.
+    Recibe tus tarjetas listas para entregar sin salir de casa: calidad, rapidez y atención personalizada en cada pedido.</p>
+    <h2>Elije un diseño para cambiar a tus datos e imágenes.</h2>
+    <h1>Entregas a Domicilio:</h1>
+    <h2>- 1000 Tarjetas físicas Bs. 300 a Domicilio.</h2>
+    <h2>- 1000 Tarjetas + Elaboración de Diseño Bs. 350 a Domicilio.</h2>
+  </section>
+
+  <!-- Carrusel Destacadas -->
+  <section id="destacadas" class="py-5">
+    <div class="container">
+      <h2 class="section-title">DISEÑOS DESTACADOS</h2>
+      <div id="featuredCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner rounded">
+          <div class="carousel-item active">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='hprimera1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/hprimera1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón púrpura">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='hprimera2'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/hprimera2.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón azul">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='losdantes'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/losdantes.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='instalacion1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/instalacion1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='chakana1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/chakana1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón púrpura">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='chakana2'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/chakana2.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón azul">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='payasito1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/payasito1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='payasito2'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/payasito2.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/ypfb1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb2'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/ypfb2.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/lidia1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb2'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/lidia2.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/metal1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb2'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/metal2.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/hostal1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb2'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/hostal2.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/ale1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb2'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/ale2.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/diamante1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb2'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/diamante2.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/metal1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb2'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/metal2.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/agata1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb2'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/agata2.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/yuyariway1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb2'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes,%20que%20proporcionaré." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/yuyariway2.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="https://wa.me/59176248462?text=Hola,%20me%20interesa%20el%20diseño%20destacado%20codigo='ypfb1'.%20Requiero%20el%20mismo%20diseño%20cambiando%20datos%20e%20imagenes." class="whatsapp-link" target="_blank">
+              <img src="imgs/carousel/reymali1.jpg" class="d-block w-100" alt="Tarjeta gamer profesional con diseño neón rosa">
+            </a>
+          </div>
+
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev" aria-label="Anterior">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next" aria-label="Siguiente">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portafolio -->
+  <section id="portafolio" class="py-5">
+    <div class="container">
+      <h2 class="section-title">PORTAFOLIO DE TARJETAS</h2>
+      <p class="section-title">HÁZ CLIC EN EL DISEÑO QUE TE AGRADE:</p>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <!--
+            <img src="imgs/carousel/hprimera1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo minimalista con neón púrpura" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="Minimalista Gamer" data-img="imgs/carousel/hprimera1.jpg">
+            -->
+            <img src="imgs/carousel/hprimera1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo minimalista con neón púrpura" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="hprimera1" data-img="imgs/carousel/hprimera1.jpg">
+            <div class="card-body">
+              <h5 class="card-title">INTERNACIONALES HERMANOS PRIMERA (FRONT)</h5>
+              <p class="card-text">Líneas limpias, neón sutil y tipografía cyberpunk.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/hprimera2.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo tech futurista con circuitos" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="hprimera2" data-img="imgs/carousel/hprimera2.jpg">
+            <div class="card-body">
+              <h5 class="card-title">INTERNACIONALES HERMANOS PRIMERA (BACK)</h5>
+              <p class="card-text">Líneas limpias, neón sutil y tipografía cyberpunk.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/chakana1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo retro 8-bits con píxeles" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="chakana1" data-img="imgs/carousel/chakana1.jpg">
+            <div class="card-body">
+              <h5 class="card-title">CHAKANA (FRONT)</h5>
+              <p class="card-text">Estilo arcade clásico con píxeles y colores vibrantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/chakana2.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo minimalista con neón púrpura" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="chakana2" data-img="imgs/carousel/chakana2.jpg">
+            <div class="card-body">
+              <h5 class="card-title">CHAKANA (BACK)</h5>
+              <p class="card-text">Líneas limpias, neón sutil y tipografía cyberpunk.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/payasito1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo tech futurista con circuitos" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="payasito1" data-img="imgs/carousel/payasito1.jpg">
+            <div class="card-body">
+              <h5 class="card-title">PAYASITOS (FRONT)</h5>
+              <p class="card-text">Circuitos, código binario y gradientes eléctricos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/payasito2.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo retro 8-bits con píxeles" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="payasito2" data-img="imgs/carousel/payasito2.jpg">
+            <div class="card-body">
+              <h5 class="card-title">PAYASITOS (BACK)</h5>
+              <p class="card-text">Estilo arcade clásico con píxeles y colores vibrantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/ypfb1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo tech futurista con circuitos" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="ypfb1" data-img="imgs/carousel/ypfb1.jpg">
+            <div class="card-body">
+              <h5 class="card-title">E.S.M.I. GAS (FRONT)</h5>
+              <p class="card-text">Circuitos, código binario y gradientes eléctricos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/ypfb2.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo retro 8-bits con píxeles" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="ypfb2" data-img="imgs/carousel/ypfb2.jpg">
+            <div class="card-body">
+              <h5 class="card-title">E.S.M.I. GAS (BACK)</h5>
+              <p class="card-text">Estilo arcade clásico con píxeles y colores vibrantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/instalacion1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo retro 8-bits con píxeles" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="instalacion1" data-img="imgs/carousel/instalacion1.jpg">
+            <div class="card-body">
+              <h5 class="card-title">INSTALACIONES ELÉCTRICAS INDUSTRIALES (FRONT)</h5>
+              <p class="card-text">Estilo arcade clásico con píxeles y colores vibrantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/reymali1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo tech futurista con circuitos" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="reymali1" data-img="imgs/carousel/reymali1.jpg">
+            <div class="card-body">
+              <h5 class="card-title">REYMALI (FRONT)</h5>
+              <p class="card-text">Circuitos, código binario y gradientes eléctricos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/lidia1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo retro 8-bits con píxeles" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="lidia1" data-img="imgs/carousel/lidia1.jpg">
+            <div class="card-body">
+              <h5 class="card-title">CONSULTORES JURIDICOS (FRONT)</h5>
+              <p class="card-text">Estilo arcade clásico con píxeles y colores vibrantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/lidia2.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo retro 8-bits con píxeles" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="lidia2" data-img="imgs/carousel/lidia2.jpg">
+            <div class="card-body">
+              <h5 class="card-title">CONSULTORES JURIDICOS (BACK)</h5>
+              <p class="card-text">Estilo arcade clásico con píxeles y colores vibrantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/metal1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo tech futurista con circuitos" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="metal1" data-img="imgs/carousel/metal1.jpg">
+            <div class="card-body">
+              <h5 class="card-title">ESTRUCTURAS METALICAS (FRONT)</h5>
+              <p class="card-text">Circuitos, código binario y gradientes eléctricos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/metal2.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo retro 8-bits con píxeles" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="metal2" data-img="imgs/carousel/metal2.jpg">
+            <div class="card-body">
+              <h5 class="card-title">ESTRUCTURAS METALICAS (BACK)</h5>
+              <p class="card-text">Estilo arcade clásico con píxeles y colores vibrantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/hostal1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo retro 8-bits con píxeles" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="hostal1" data-img="imgs/carousel/hostal1.jpg">
+            <div class="card-body">
+              <h5 class="card-title">HOSTAL POSADA DEL SOL (FRONT)</h5>
+              <p class="card-text">Estilo arcade clásico con píxeles y colores vibrantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/hostal2.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo tech futurista con circuitos" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="hostal2" data-img="imgs/carousel/hostal2.jpg">
+            <div class="card-body">
+              <h5 class="card-title">HOSTAL POSADA DEL SOL (BACK)</h5>
+              <p class="card-text">Circuitos, código binario y gradientes eléctricos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/ale1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo retro 8-bits con píxeles" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="ale1" data-img="imgs/carousel/ale1.jpg">
+            <div class="card-body">
+              <h5 class="card-title">SERVICIO LEGAL ESPECIALIZADO (FRONT)</h5>
+              <p class="card-text">Estilo arcade clásico con píxeles y colores vibrantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/ale2.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo retro 8-bits con píxeles" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="ale2" data-img="imgs/carousel/ale2.jpg">
+            <div class="card-body">
+              <h5 class="card-title">SERVICIO LEGAL ESPECIALIZADO (BACK)</h5>
+              <p class="card-text">Estilo arcade clásico con píxeles y colores vibrantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/diamante1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo tech futurista con circuitos" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="diamante1" data-img="imgs/carousel/diamante1.jpg">
+            <div class="card-body">
+              <h5 class="card-title">HOTEL DIAMANTE AZUL (FRONT)</h5>
+              <p class="card-text">Circuitos, código binario y gradientes eléctricos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/diamante2.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo retro 8-bits con píxeles" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="diamante2" data-img="imgs/carousel/diamante2.jpg">
+            <div class="card-body">
+              <h5 class="card-title">HOTEL DIAMANTE AZUL (BACK)</h5>
+              <p class="card-text">Estilo arcade clásico con píxeles y colores vibrantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/agata1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo retro 8-bits con píxeles" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="agata1" data-img="imgs/carousel/agata1.jpg">
+            <div class="card-body">
+              <h5 class="card-title">AGATA (FRONT)</h5>
+              <p class="card-text">Estilo arcade clásico con píxeles y colores vibrantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/agata2.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo tech futurista con circuitos" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="agata2" data-img="imgs/carousel/agata2.jpg">
+            <div class="card-body">
+              <h5 class="card-title">AGATA (BACK)</h5>
+              <p class="card-text">Circuitos, código binario y gradientes eléctricos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/yuyariway1.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo retro 8-bits con píxeles" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="yuyariway1" data-img="imgs/carousel/yuyariway1.jpg">
+            <div class="card-body">
+              <h5 class="card-title">YUYARIWAY (FRONT)</h5>
+              <p class="card-text">Minimalista con imgs instrumentos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow">
+            <img src="imgs/carousel/yuyariway2.jpg" class="card-img-top" alt="Tarjeta personal gamer estilo tech futurista con circuitos" loading="lazy" data-bs-toggle="modal" data-bs-target="#previewModal" data-name="yuyariway2" data-img="imgs/carousel/yuyariway2.jpg">
+            <div class="card-body">
+              <h5 class="card-title">YUYARIWAY (BACK)</h5>
+              <p class="card-text">Minimalista con imgs instrumentos.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-5">
+        <button class="btn btn-outline-light btn-lg" data-bs-toggle="modal" data-bs-target="#contactModal">
+          SOLICITAR TU DISEÑO
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modales (Sin cambios relevantes) -->
+  <div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content" style="background: var(--card-bg); color: var(--text-light); border: 1px solid var(--border-color);">
+        <div class="modal-header" style="border-bottom: 1px solid var(--border-color);">
+          <h5 class="modal-title" id="previewModalLabel">Vista previa: <span id="previewTitle">...</span></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="previewImage" src="" alt="Vista previa del diseño seleccionado" class="img-fluid">
+          <p class="mt-3">👉 <strong>Haz clic en la imagen para solicitar este diseño por WhatsApp</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background: var(--card-bg); color: var(--text-light); border: 1px solid var(--border-color);">
+        <div class="modal-header" style="border-bottom: 1px solid var(--border-color);">
+          <h5 class="modal-title">CONTÁCTANOS (SOLO BOLIVIA) SE HACE ENVIOS.</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="contactForm">
+            <div class="mb-3"><input name="nombre" type="text" class="form-control" placeholder="Nombre completo *" required></div>
+            <!--
+            <div class="mb-3"><input name="email" type="email" class="form-control" placeholder="Correo electrónico *" required></div>
+            -->
+            <div class="mb-3"><input name="rubro" type="text" class="form-control" placeholder="Rubro / Profesión *" required></div>
+            <div class="mb-3"><textarea name="idea" class="form-control" rows="3" placeholder="Describe tu idea o el tipo de tarjeta que buscas *" required></textarea></div>
+            <!--
+            <div class="mb-3"><input name="telefono" type="tel" class="form-control" placeholder="Celular (con código de país) *" required></div>            
+            <div class="mb-3"><input name="telefono" type="number" class="form-control" min="60000000" max="99999999" placeholder="Celular (favor 8 digitos Ej: 71234567) *" required></div>
+            -->
+            <button type="submit" class="btn w-100">ENVIAR SOLICITUD</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón de Control de Música (Nuevo) -->
+  <button id="musicToggle" class="float-button" aria-label="Controlar música de fondo">
+      <ion-icon name="volume-high-outline"></ion-icon>
+  </button>
+  
+  <!-- WhatsApp flotante -->
+  <a href="https://wa.me/59176248462?text=Hola,%20quiero%20una%20tarjeta%20personal%20para%20mi%20marca." 
+      class="whatsapp-float float-button" target="_blank" rel="noopener noreferrer" id="whatsappFloat" aria-label="Contactar por WhatsApp">
+    <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
+  </a>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p style="color: #f0f4ff;">&copy; 2025 PROGRAMANDO IDEAS. TODOS LOS DERECHOS RESERVADOS.</p>
+      <p style="color: #00f0ff;">Diseño gráfico con alma, código y píxeles.</p>
+    </div>
+  </footer>
+
+  <!-- Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="js/index.js"></script>
+
+</body>
+</html>
