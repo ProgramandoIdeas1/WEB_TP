@@ -2,6 +2,5 @@
     "vscode-pets.petType": "fox",
     "vscode-pets.petColor": "orange",
     "vscode-pets.position": "explorer",
-    "vscode-pets.petSize": "large",
-    "vscode-pets.theme": "autumn"
+    "vscode-pets.petSize": "large"
 }
